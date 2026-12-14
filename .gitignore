@@ -1,0 +1,24 @@
+# Dumps horaires bruts (environ 1 Go par jour)
+/data/pageviews/
+
+# Journaux et données générés par Spark
+/data/spark-events/
+/data/checkpoints/
+/data/warehouse/
+/logs/
+
+# Secrets et paramètres locaux
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Fichiers temporaires
+*.part
+*.log
+*.tmp
