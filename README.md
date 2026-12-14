@@ -1,6 +1,6 @@
 # TP Spark — pages vues de Wikipédia FR
 
-Travail individuel : écrire un job PySpark utilisant l'API RDD pour analyser les pages vues du **1er novembre 2026**. Le rendu demandé est `jobs/pages_fr.py`.
+Travail individuel : écrire un job PySpark utilisant l'API RDD pour analyser les pages vues du **1er novembre 2026**. Le job est dans `jobs/pages_fr.py` et les résultats calculés sont dans [results/20261101.md](results/20261101.md).
 
 ## Données
 
