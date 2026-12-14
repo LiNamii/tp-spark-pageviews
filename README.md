@@ -6,7 +6,7 @@ Travail individuel : écrire un job PySpark utilisant l'API RDD pour analyser le
 
 Les dumps horaires Wikimedia sont accessibles à l'adresse <https://dumps.wikimedia.org/other/pageviews/>. Chaque fichier contient une heure de données au format texte gzip ; une ligne a quatre champs séparés par des espaces, par exemple `fr.m Tour_Eiffel 231 0` : projet, titre de page, vues, octets de réponse.
 
-Le script `telecharger.py` télécharge les 24 fichiers de la journée dans `data/pageviews/20261101/` :
+Les noms de fichiers donnent l'heure de fin de l'intervalle, en UTC ([documentation Wikimedia](https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/Pageviews)). Pour couvrir exactement la journée UTC du 1er novembre, il faut les heures `01` à `23` du 1er novembre, puis le fichier `00` du 2 novembre. Le sujet indique `00` à `23`, ce qui décale la fenêtre d'une heure ; le job prend les bornes UTC exactes afin de comparer ses résultats à Topviews. Le script `telecharger.py` télécharge les 24 fichiers nécessaires dans `data/pageviews/` :
 
 ```powershell
 python telecharger.py 20261101

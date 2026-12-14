@@ -2,6 +2,7 @@
 
 import re
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from pyspark import SparkConf, SparkContext, StorageLevel
@@ -36,11 +37,17 @@ def main():
     if not re.fullmatch(r"\d{8}", date):
         raise SystemExit("La date doit être au format AAAAMMJJ, par exemple 20261101.")
 
-    input_dir = DATA_ROOT / date
-    files = sorted(input_dir.glob(f"pageviews-{date}-[0-2][0-9]0000.gz"))
-    if not files:
+    jour = datetime.strptime(date, "%Y%m%d").date()
+    lendemain = (jour + timedelta(days=1)).strftime("%Y%m%d")
+    files = [
+        DATA_ROOT / date / f"pageviews-{date}-{heure:02d}0000.gz"
+        for heure in range(1, 24)
+    ]
+    files.append(DATA_ROOT / lendemain / f"pageviews-{lendemain}-000000.gz")
+    manquants = [path for path in files if not path.is_file()]
+    if manquants:
         raise SystemExit(
-            f"Aucun dump trouvé dans {input_dir}. Lance d'abord : "
+            f"{len(manquants)} dump(s) manquant(s), dont {manquants[0]}. Lance d'abord : "
             f"python telecharger.py {date}"
         )
 
@@ -70,9 +77,7 @@ def main():
         )
 
         print(f"Date analysée : {date}")
-        print(f"Fichiers horaires disponibles : {len(files)}/24")
-        if len(files) < 24:
-            print("ATTENTION : résultats partiels, la journée n'a pas 24 fichiers.")
+        print(f"Fichiers horaires analysés : {len(files)}/24 (journée UTC)")
         print(f"Q1 — Pages distinctes vues : {fmt(q1)}")
         print(f"Q2 — Vues totales : {fmt(q2)}")
         print("Q3 — Top 10 des articles :")
