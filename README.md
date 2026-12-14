@@ -35,7 +35,7 @@ Arrêter les services Spark après le calcul :
 docker compose down
 ```
 
-Interfaces disponibles avec le compose fourni : Spark master `http://localhost:8080`, Spark UI pendant l'application `http://localhost:4040`, historique `http://localhost:18080`.
+Interfaces disponibles avec le compose fourni : Spark master `http://localhost:8080` et Spark UI pendant l'application `http://localhost:4040`.
 
 ## Questions à traiter
 
